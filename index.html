@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fitness tracker | Fitness Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">💚 FitnessTracker <span>PRO</span></div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav-link" data-page="activities">＋ Add Activity</button>
+      <button class="nav-link" data-page="history">◷ History</button>
+      <button class="nav-link" data-page="goals">◎ My Goals</button>
+      <button class="nav-link" data-page="reports">▥ Weekly Report</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button id="themeToggle" class="nav-link">☾ Toggle Theme</button>
+      <p>APP DEVELOPED BY A.SAMEER ARAFAN</p>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="menuToggle" class="menu-btn">☰</button>
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p id="todayText" class="muted"></p>
+      </div>
+      <div class="profile"><span>👤</span><strong id="profileName">Athlete</strong></div>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="welcome">
+        <div>
+          <p class="eyebrow">YOUR FITNESS OVERVIEW</p>
+          <h1>Keep moving. Keep growing. 🚀</h1>
+          <p class="muted">Every small step takes you closer to your goal.</p>
+        </div>
+        <button class="primary-btn" data-go="activities">＋ Add Activity</button>
+      </div>
+
+      <div class="stats-grid">
+        <article class="stat-card"><span>👟 Steps</span><h2 id="dashSteps">0</h2><p>Today's steps</p></article>
+        <article class="stat-card"><span>🔥 Calories</span><h2 id="dashCalories">0</h2><p>Calories burned</p></article>
+        <article class="stat-card"><span>⏱️ Workout</span><h2 id="dashMinutes">0 min</h2><p>Active time</p></article>
+        <article class="stat-card"><span>📍 Distance</span><h2 id="dashDistance">0 km</h2><p>Total distance</p></article>
+      </div>
+
+      <div class="content-grid">
+        <article class="panel">
+          <div class="panel-heading"><h3>Today's Goals</h3><button class="text-btn" data-go="goals">Edit goals</button></div>
+          <div class="goal-item">
+            <div class="goal-label"><span>👟 Steps</span><strong id="stepGoalText">0 / 8,000</strong></div>
+            <div class="progress"><div id="stepProgress"></div></div>
+          </div>
+          <div class="goal-item">
+            <div class="goal-label"><span>🔥 Calories</span><strong id="calGoalText">0 / 500</strong></div>
+            <div class="progress"><div id="calProgress"></div></div>
+          </div>
+          <div class="goal-item">
+            <div class="goal-label"><span>⏱️ Workout</span><strong id="timeGoalText">0 / 30 min</strong></div>
+            <div class="progress"><div id="timeProgress"></div></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><h3>Recent Activities</h3><button class="text-btn" data-go="history">View all</button></div>
+          <div id="recentActivities" class="activity-list"></div>
+        </article>
+      </div>
+
+      <article class="panel chart-panel">
+        <div class="panel-heading"><h3>Weekly Activity</h3><span class="muted">Last 7 days</span></div>
+        <canvas id="weeklyChart"></canvas>
+      </article>
+    </section>
+
+    <section id="activities" class="page">
+      <div class="section-intro"><h1>Add Activity</h1><p class="muted">Record your daily fitness progress.</p></div>
+      <form id="activityForm" class="panel form-panel">
+        <label>Activity type
+          <select id="activityType" required>
+            <option value="Walking">🚶 Walking</option>
+            <option value="Running">🏃 Running</option>
+            <option value="Cycling">🚴 Cycling</option>
+            <option value="Workout">🏋️ Workout</option>
+            <option value="Yoga">🧘 Yoga</option>
+            <option value="Swimming">🏊 Swimming</option>
+            <option value="Other">⭐ Other</option>
+          </select>
+        </label>
+        <label>Date
+          <input type="date" id="activityDate" required>
+        </label>
+        <div class="form-row">
+          <label>Duration (minutes)
+            <input type="number" id="duration" min="0" max="1440" placeholder="30" required>
+          </label>
+          <label>Calories burned
+            <input type="number" id="calories" min="0" placeholder="150" required>
+          </label>
+        </div>
+        <div class="form-row">
+          <label>Steps
+            <input type="number" id="steps" min="0" placeholder="2000" value="0">
+          </label>
+          <label>Distance (km)
+            <input type="number" id="distance" min="0" step="0.1" placeholder="2.5" value="0">
+          </label>
+        </div>
+        <label>Notes (optional)
+          <textarea id="notes" rows="3" placeholder="How was your activity?"></textarea>
+        </label>
+        <button class="primary-btn" type="submit">Save Activity</button>
+        <p id="formMessage" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="history" class="page">
+      <div class="section-intro"><h1>Activity History</h1><p class="muted">Review and manage your records.</p></div>
+      <div class="panel">
+        <div class="filter-row">
+          <input type="date" id="historyDate">
+          <select id="historyType">
+            <option value="all">All activities</option>
+            <option>Walking</option><option>Running</option><option>Cycling</option>
+            <option>Workout</option><option>Yoga</option><option>Swimming</option><option>Other</option>
+          </select>
+          <button id="clearFilters" class="secondary-btn">Clear filters</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Date</th><th>Activity</th><th>Duration</th><th>Calories</th><th>Steps</th><th>Action</th></tr></thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="goals" class="page">
+      <div class="section-intro"><h1>My Goals</h1><p class="muted">Set targets that motivate you.</p></div>
+      <form id="goalForm" class="panel form-panel">
+        <label>Daily step goal
+          <input type="number" id="goalSteps" min="1" required>
+        </label>
+        <label>Daily calorie goal
+          <input type="number" id="goalCalories" min="1" required>
+        </label>
+        <label>Daily workout goal (minutes)
+          <input type="number" id="goalMinutes" min="1" required>
+        </label>
+        <button class="primary-btn" type="submit">Save Goals</button>
+        <p id="goalMessage" class="message" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section id="reports" class="page">
+      <div class="section-intro"><h1>Weekly Report</h1><p class="muted">Your last seven days at a glance.</p></div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>👟 Total Steps</span><h2 id="weekSteps">0</h2></article>
+        <article class="stat-card"><span>🔥 Calories</span><h2 id="weekCalories">0</h2></article>
+        <article class="stat-card"><span>⏱️ Minutes</span><h2 id="weekMinutes">0</h2></article>
+        <article class="stat-card"><span>🏅 Activities</span><h2 id="weekCount">0</h2></article>
+      </div>
+      <article class="panel chart-panel"><h3>Steps and Calories</h3><canvas id="reportChart"></canvas></article>
+      <div class="report-actions">
+        <button class="secondary-btn" id="exportCsv">Export CSV</button>
+        <button class="secondary-btn" id="backupJson">Download Backup</button>
+        <label class="secondary-btn file-label">Restore Backup<input type="file" id="restoreJson" accept=".json,application/json" hidden></label>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
